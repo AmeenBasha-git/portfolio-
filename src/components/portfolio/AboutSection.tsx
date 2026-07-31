@@ -17,17 +17,18 @@ export default function AboutSection() {
       <div className="grid md:grid-cols-2 gap-8">
         <div className="space-y-8 reveal bg-[var(--surface-secondary)] brutalist-border p-8">
           <p className="text-base text-[var(--text-body)] leading-relaxed font-mono">
-            I am a software and quantitative developer with a focus on building
-            robust financial technology and scalable machine learning
-            applications. My work revolves around high-throughput data
-            processing and algorithmic strategy modeling.
+            I am a Software Engineer and Quantitative Developer specializing in
+            the intersection of high-performance computing and financial markets.
+            My expertise lies in architecting robust trading systems, designing
+            scalable machine learning pipelines, and developing data-driven
+            quantitative strategies.
           </p>
           <div className="grid grid-cols-2 gap-px bg-[var(--border-line)] border border-[var(--border-line)]">
             {[
-              { label: "Coding Exp", value: "3+ YRS" },
-              { label: "Projects", value: "4+" },
-              { label: "Algorithms", value: "10+" },
-              { label: "Coffee", value: "INF" },
+              { label: "Experience", value: "3+ YRS" },
+              { label: "Projects", value: "10+" },
+              { label: "Models Built", value: "15+" },
+              { label: "Backtests", value: "100+" },
             ].map((stat, i) => (
               <div
                 key={i}
