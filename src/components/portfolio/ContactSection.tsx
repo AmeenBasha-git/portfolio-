@@ -4,7 +4,7 @@ import { GithubIcon, LinkedinIcon } from "./Icons";
 
 export default function ContactSection() {
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("contact@ameen.basha");
+    navigator.clipboard.writeText("ameenbashanawaz.123@gmail.com");
   };
 
   return (
@@ -31,19 +31,23 @@ export default function ContactSection() {
 
           <div className="flex gap-4">
             <a
-              href="#"
+              href="https://github.com/AmeenBasha-git"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-12 h-12 bg-transparent border-2 border-[var(--background)] flex items-center justify-center hover:bg-[var(--background)] hover:text-[var(--foreground)] transition-colors"
             >
               <GithubIcon className="w-5 h-5" />
             </a>
             <a
-              href="#"
+              href="https://www.linkedin.com/in/ameen-basha/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-12 h-12 bg-transparent border-2 border-[var(--background)] flex items-center justify-center hover:bg-[var(--background)] hover:text-[var(--foreground)] transition-colors"
             >
               <LinkedinIcon className="w-5 h-5" />
             </a>
             <a
-              href="mailto:contact@ameen.basha"
+              href="mailto:ameenbashanawaz.123@gmail.com"
               className="w-12 h-12 bg-transparent border-2 border-[var(--background)] flex items-center justify-center hover:bg-[var(--background)] hover:text-[var(--foreground)] transition-colors"
             >
               <Mail className="w-5 h-5" />
@@ -53,8 +57,8 @@ export default function ContactSection() {
 
         <div className="relative z-10 w-full md:w-auto">
           <div className="bg-[var(--background)] p-2 border-2 border-[var(--background)] flex items-center shadow-lg group-hover:-translate-y-1 transition-transform duration-500">
-            <div className="px-6 py-4 font-mono text-sm text-[var(--foreground)] font-bold tracking-widest">
-              contact@ameen.basha
+            <div className="px-6 py-4 font-mono text-sm text-[var(--foreground)] font-bold tracking-widest overflow-hidden text-ellipsis whitespace-nowrap max-w-[200px] md:max-w-none">
+              ameenbashanawaz.123@gmail.com
             </div>
             <button
               onClick={handleCopyEmail}
