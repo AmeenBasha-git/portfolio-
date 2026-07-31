@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F2F2EC;
+  --foreground: #0F172A;
+  --accent-navy: #0F172A;
+  --accent-amber: #D97706;
+  --surface-card: #FFFFFF;
+  --surface-secondary: #E9E9E2;
+  --text-body: #1E293B;
+  --text-muted: #475569;
+  --border-line: #D4D4CA;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--accent-navy);
+  --color-amber: var(--accent-amber);
+  --color-surface: var(--surface-card);
+  --color-surface-subtle: var(--surface-secondary);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-line);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animations */
+@keyframes ab-grid-drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50px); }
+}
+
+@keyframes ab-rise {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  20% { opacity: 1; scale: 1; }
+  100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+}
+
+@keyframes ab-ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes ab-thunder-scroll {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-100vw); }
+}
+
+@keyframes ab-thunder-flash {
+  0%, 100% { opacity: 0.1; }
+  5%, 15% { opacity: 0.8; }
+  10%, 20% { opacity: 0.3; }
+  25% { opacity: 0.1; }
+}
+
+@keyframes ab-thunder-dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ab-float-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+@keyframes ab-grid-pan {
+  0% { transform: perspective(1000px) rotateX(60deg) translateY(0); }
+  100% { transform: perspective(1000px) rotateX(60deg) translateY(40px); }
+}
+
+@keyframes ab-stream-drop {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(150vh); opacity: 0; }
+}
+
+@keyframes ab-wave-1 {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(20px) scaleY(1.1); }
+}
+
+@keyframes ab-wave-2 {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-20px) scaleY(0.9); }
+}
+
+@keyframes ab-wave-3 {
+  0%, 100% { transform: translateY(0) scaleX(1); }
+  50% { transform: translateY(15px) scaleX(1.05); }
+}
+
+@keyframes ab-wave-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Force hide Next.js dev indicator */
+nextjs-portal {
+  display: none !important;
+}
+
+/* Reveal Utilities */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
