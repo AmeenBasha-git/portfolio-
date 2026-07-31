@@ -19,27 +19,27 @@ export default function TechStackSection() {
           {
             cat: "Languages",
             icon: Terminal,
-            items: ["Python", "TypeScript", "C++", "Java"],
+            items: ["Python", "Java", "SQL", "TypeScript", "C++"],
           },
           {
             cat: "Frontend",
             icon: Layers,
-            items: ["React 19", "Next.js", "Tailwind CSS"],
+            items: ["React", "Next.js", "Tailwind CSS"],
           },
           {
-            cat: "Data & ML",
-            icon: BrainCircuit,
-            items: ["PyTorch", "Pandas", "NumPy", "Scikit"],
-          },
-          {
-            cat: "Cloud & DB",
+            cat: "Backend & DB",
             icon: Database,
-            items: ["PostgreSQL", "Redis", "AWS", "Docker"],
+            items: ["Spring", "PostgreSQL", "Redis", "Docker"],
           },
           {
-            cat: "Quant",
+            cat: "AI & ML",
+            icon: BrainCircuit,
+            items: ["Agentic AI", "Machine Learning", "PyTorch", "Pandas"],
+          },
+          {
+            cat: "Tools",
             icon: LineChart,
-            items: ["Backtrader", "Zipline", "CCXT"],
+            items: ["Git", "AWS", "CI/CD"],
           },
         ].flatMap((category, cIdx) =>
           category.items.map((item, iIdx) => (
