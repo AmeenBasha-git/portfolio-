@@ -45,14 +45,14 @@ export default function TechStackSection() {
           category.items.map((item, iIdx) => (
             <div
               key={`${cIdx}-${iIdx}`}
-              className="bg-[var(--surface-secondary)] p-6 flex flex-col justify-center items-center text-center group hover:bg-[var(--foreground)] transition-colors duration-300 reveal"
+              className="bg-[var(--surface-secondary)] border border-transparent hover:border-[var(--foreground)] p-6 flex flex-col justify-center items-center text-center group transition-colors duration-300 reveal"
               style={{ transitionDelay: `${(cIdx * 2 + iIdx) * 30}ms` }}
             >
-              <category.icon className="w-6 h-6 text-[var(--foreground)] group-hover:text-[var(--background)] mb-4" />
-              <div className="font-mono text-xs font-bold text-[var(--foreground)] group-hover:text-[var(--background)] uppercase tracking-widest">
+              <category.icon className="w-6 h-6 text-[var(--foreground)] mb-4 transition-colors" />
+              <div className="font-mono text-xs font-bold text-[var(--foreground)] uppercase tracking-widest transition-colors">
                 {item}
               </div>
-              <div className="text-[10px] font-bold text-[var(--text-muted)] group-hover:text-[var(--background)] group-hover:opacity-70 uppercase mt-2 tracking-widest">
+              <div className="text-[10px] font-bold text-[var(--text-muted)] group-hover:text-[var(--text-body)] uppercase mt-2 tracking-widest transition-colors">
                 {category.cat}
               </div>
             </div>

@@ -72,16 +72,16 @@ export default function AboutSection() {
           ].map((Interest, i) => (
             <div
               key={i}
-              className="p-6 bg-[var(--background)] hover:bg-[var(--foreground)] group transition-colors flex flex-col justify-between"
+              className="p-6 bg-[var(--background)] hover:bg-[var(--surface-secondary)] group transition-colors flex flex-col justify-between"
             >
-              <div className="w-10 h-10 border border-[var(--border-line)] group-hover:border-[var(--background)] flex items-center justify-center mb-6">
-                <Interest.icon className="w-5 h-5 text-[var(--foreground)] group-hover:text-[var(--background)]" />
+              <div className="w-10 h-10 border border-[var(--border-line)] group-hover:border-[var(--foreground)] transition-colors flex items-center justify-center mb-6">
+                <Interest.icon className="w-5 h-5 text-[var(--foreground)]" />
               </div>
               <div>
-                <h4 className="font-mono font-bold text-[var(--foreground)] group-hover:text-[var(--background)] text-sm uppercase mb-2 tracking-wide">
+                <h4 className="font-mono font-bold text-[var(--foreground)] text-sm uppercase mb-2 tracking-wide">
                   {Interest.title}
                 </h4>
-                <p className="font-mono text-xs text-[var(--text-muted)] group-hover:text-[var(--background)] opacity-70 leading-normal">
+                <p className="font-mono text-xs text-[var(--text-muted)] group-hover:text-[var(--text-body)] transition-colors leading-normal">
                   {Interest.desc}
                 </p>
               </div>

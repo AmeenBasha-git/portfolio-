@@ -20,34 +20,34 @@ export default function ExperienceSection() {
         <div className="md:w-1/2 md:pr-10 relative">
           <div className="absolute left-[-29px] md:right-[-6.5px] md:left-auto top-6 w-3 h-3 bg-[var(--background)] border-2 border-[var(--foreground)] z-10"></div>
 
-          <div className="bg-[var(--surface-secondary)] brutalist-border p-8 hover:bg-[var(--foreground)] group transition-colors duration-500">
-            <span className="font-mono text-xs font-bold text-[var(--foreground)] group-hover:text-[var(--background)] border border-[var(--border-line)] group-hover:border-[var(--background)] px-3 py-1 inline-block mb-4 uppercase tracking-widest">
+          <div className="bg-[var(--surface-secondary)] brutalist-border p-8 hover:border-[var(--foreground)] group transition-colors duration-500">
+            <span className="font-mono text-xs font-bold text-[var(--foreground)] border border-[var(--border-line)] group-hover:border-[var(--foreground)] px-3 py-1 inline-block mb-4 uppercase tracking-widest transition-colors">
               May 2023 — Aug 2023
             </span>
-            <h3 className="font-mono text-2xl font-bold text-[var(--foreground)] group-hover:text-[var(--background)] mb-1 uppercase tracking-tighter">
+            <h3 className="font-mono text-2xl font-bold text-[var(--foreground)] mb-1 uppercase tracking-tighter transition-colors">
               ML Intern
             </h3>
-            <h4 className="text-[var(--text-muted)] group-hover:text-[var(--background)] group-hover:opacity-80 text-sm font-bold mb-6 flex items-center gap-2 uppercase font-mono tracking-wider">
-              <Briefcase className="w-4 h-4 text-[var(--foreground)] group-hover:text-[var(--background)]" />
+            <h4 className="text-[var(--text-muted)] group-hover:text-[var(--foreground)] text-sm font-bold mb-6 flex items-center gap-2 uppercase font-mono tracking-wider transition-colors">
+              <Briefcase className="w-4 h-4 text-[var(--foreground)]" />
               Sabeena Digital Media Services
             </h4>
-            <ul className="space-y-4 text-sm text-[var(--text-body)] group-hover:text-[var(--background)] leading-relaxed font-mono">
+            <ul className="space-y-4 text-sm text-[var(--text-body)] group-hover:text-[var(--foreground)] leading-relaxed font-mono transition-colors">
               <li className="flex items-start gap-3">
-                <span className="text-[var(--foreground)] group-hover:text-[var(--background)] font-bold mt-0.5">
+                <span className="text-[var(--foreground)] font-bold mt-0.5">
                   [+]
                 </span>
                 Trained and optimized machine learning models for predictive
                 analytics, increasing forecasting accuracy by 15%.
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-[var(--foreground)] group-hover:text-[var(--background)] font-bold mt-0.5">
+                <span className="text-[var(--foreground)] font-bold mt-0.5">
                   [+]
                 </span>
                 Architected robust data pipelines to process and clean large
                 datasets, ensuring high data quality for modeling.
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-[var(--foreground)] group-hover:text-[var(--background)] font-bold mt-0.5">
+                <span className="text-[var(--foreground)] font-bold mt-0.5">
                   [+]
                 </span>
                 Collaborated with cross-functional teams to translate business
