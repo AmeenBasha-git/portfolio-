@@ -5,70 +5,70 @@ export default function EducationSection() {
   return (
     <section id="education" className="space-y-12">
       <div className="reveal">
-        <h2 className="font-mono text-xs font-bold tracking-widest text-[var(--color-amber)] uppercase mb-2">
+        <h2 className="font-mono text-xs font-bold tracking-[0.2em] text-[var(--text-muted)] uppercase mb-2">
           05 / Education
         </h2>
-        <h3 className="font-fraunces text-3xl font-bold text-[var(--color-navy)]">
+        <h3 className="font-fraunces text-4xl font-extrabold text-[var(--foreground)] uppercase tracking-tighter">
           Academic Foundation
         </h3>
-        <div className="w-full h-px bg-[var(--color-border)] mt-4"></div>
+        <div className="w-full h-px bg-[var(--border-line)] mt-6"></div>
       </div>
 
-      <div className="bg-white/90 backdrop-blur-md border border-[var(--color-border)] p-8 md:p-10 rounded-3xl shadow-lg reveal">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-100">
+      <div className="bg-[var(--surface-secondary)] brutalist-border p-8 md:p-10 reveal group hover:bg-[var(--foreground)] transition-colors duration-500">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-8 border-b border-[var(--border-line)] group-hover:border-[var(--background)]">
           <div>
-            <h3 className="font-fraunces text-2xl font-bold text-[var(--color-navy)] mb-1">
+            <h3 className="font-mono text-2xl font-bold text-[var(--foreground)] group-hover:text-[var(--background)] mb-2 uppercase tracking-tighter">
               Saveetha Engineering College
             </h3>
-            <p className="text-[var(--color-body)] font-semibold flex items-center gap-2">
-              <GraduationCap className="w-5 h-5 text-[var(--color-amber)]" />
+            <p className="text-[var(--text-body)] group-hover:text-[var(--background)] font-bold flex items-center gap-3 font-mono tracking-widest uppercase text-xs">
+              <GraduationCap className="w-5 h-5 text-[var(--foreground)] group-hover:text-[var(--background)]" />
               B.Tech Information Technology
             </p>
           </div>
-          <div className="font-mono text-xs font-bold text-[var(--color-navy)] bg-amber-500/10 border border-amber-500/20 px-3.5 py-1.5 rounded-full self-start md:self-auto">
+          <div className="font-mono text-xs font-bold text-[var(--foreground)] group-hover:text-[var(--background)] border border-[var(--border-line)] group-hover:border-[var(--background)] px-4 py-2 self-start md:self-auto uppercase tracking-widest">
             Expected 2025
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-12">
           <div>
-            <h4 className="font-mono text-xs font-bold uppercase text-[var(--color-amber)] mb-3 tracking-wider">
+            <h4 className="font-mono text-xs font-bold uppercase text-[var(--text-muted)] group-hover:text-[var(--background)] group-hover:opacity-70 mb-6 tracking-widest">
               Relevant Coursework
             </h4>
-            <ul className="space-y-2 text-sm text-[var(--color-body)] font-medium">
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[var(--color-amber)] rounded-full"></span>{" "}
+            <ul className="space-y-4 text-sm text-[var(--text-body)] group-hover:text-[var(--background)] font-mono uppercase tracking-wide">
+              <li className="flex items-center gap-3">
+                <span className="text-[var(--foreground)] group-hover:text-[var(--background)] font-bold">[+]</span>{" "}
                 Data Structures & Algorithms
               </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[var(--color-amber)] rounded-full"></span>{" "}
+              <li className="flex items-center gap-3">
+                <span className="text-[var(--foreground)] group-hover:text-[var(--background)] font-bold">[+]</span>{" "}
                 Machine Learning
               </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[var(--color-amber)] rounded-full"></span>{" "}
+              <li className="flex items-center gap-3">
+                <span className="text-[var(--foreground)] group-hover:text-[var(--background)] font-bold">[+]</span>{" "}
                 Probability & Statistics
               </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[var(--color-amber)] rounded-full"></span>{" "}
+              <li className="flex items-center gap-3">
+                <span className="text-[var(--foreground)] group-hover:text-[var(--background)] font-bold">[+]</span>{" "}
                 Financial Engineering
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="font-mono text-xs font-bold uppercase text-[var(--color-amber)] mb-3 tracking-wider">
+            <h4 className="font-mono text-xs font-bold uppercase text-[var(--text-muted)] group-hover:text-[var(--background)] group-hover:opacity-70 mb-6 tracking-widest">
               Achievements
             </h4>
-            <ul className="space-y-2 text-sm text-[var(--color-body)] font-medium">
-              <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 bg-[var(--color-amber)] rounded-full mt-1.5 flex-shrink-0"></span>
-                <span>
+            <ul className="space-y-4 text-sm text-[var(--text-body)] group-hover:text-[var(--background)] font-mono uppercase tracking-wide">
+              <li className="flex items-start gap-3">
+                <span className="text-[var(--foreground)] group-hover:text-[var(--background)] font-bold mt-0.5">[+]</span>
+                <span className="leading-relaxed">
                   Winner, National FinTech Hackathon 2023 (Algorithmic Trading
                   track)
                 </span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 bg-[var(--color-amber)] rounded-full mt-1.5 flex-shrink-0"></span>
-                <span>
+              <li className="flex items-start gap-3">
+                <span className="text-[var(--foreground)] group-hover:text-[var(--background)] font-bold mt-0.5">[+]</span>
+                <span className="leading-relaxed">
                   Published researcher in optimizing ML inference on edge devices
                 </span>
               </li>

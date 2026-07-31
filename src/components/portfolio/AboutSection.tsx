@@ -5,38 +5,38 @@ export default function AboutSection() {
   return (
     <section id="about" className="space-y-12">
       <div className="reveal">
-        <h2 className="font-mono text-xs font-bold tracking-widest text-[var(--color-amber)] uppercase mb-2">
+        <h2 className="font-mono text-xs font-bold tracking-[0.2em] text-[var(--text-muted)] uppercase mb-2">
           01 / About
         </h2>
-        <h3 className="font-fraunces text-3xl font-bold text-[var(--color-navy)]">
+        <h3 className="font-fraunces text-4xl font-extrabold text-[var(--foreground)] uppercase tracking-tighter">
           Background & Expertise
         </h3>
-        <div className="w-full h-px bg-[var(--color-border)] mt-4"></div>
+        <div className="w-full h-px bg-[var(--border-line)] mt-6"></div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-8">
-        <div className="space-y-8 reveal bg-white/90 backdrop-blur-md border border-[var(--color-border)] p-8 rounded-3xl shadow-lg">
-          <p className="text-base text-[var(--color-body)] leading-relaxed">
+        <div className="space-y-8 reveal bg-[var(--surface-secondary)] brutalist-border p-8">
+          <p className="text-base text-[var(--text-body)] leading-relaxed font-mono">
             I am a software and quantitative developer with a focus on building
             robust financial technology and scalable machine learning
             applications. My work revolves around high-throughput data
             processing and algorithmic strategy modeling.
           </p>
-          <div className="grid grid-cols-2 gap-6 pt-2">
+          <div className="grid grid-cols-2 gap-px bg-[var(--border-line)] border border-[var(--border-line)]">
             {[
-              { label: "Coding Experience", value: "3+ Years" },
-              { label: "Live Projects", value: "4+" },
-              { label: "Algorithms Built", value: "10+" },
-              { label: "Coffee Consumed", value: "Infinite" },
+              { label: "Coding Exp", value: "3+ YRS" },
+              { label: "Projects", value: "4+" },
+              { label: "Algorithms", value: "10+" },
+              { label: "Coffee", value: "INF" },
             ].map((stat, i) => (
               <div
                 key={i}
-                className="border-l-4 border-[var(--color-amber)] pl-4 bg-slate-50 p-3 rounded-r-xl border-y border-r border-slate-200"
+                className="bg-[var(--surface-secondary)] p-4 flex flex-col justify-center items-center text-center"
               >
-                <div className="font-fraunces text-2xl font-extrabold text-[var(--color-navy)]">
+                <div className="font-fraunces text-2xl font-extrabold text-[var(--foreground)] tracking-tighter">
                   {stat.value}
                 </div>
-                <div className="font-mono text-xs font-semibold text-[var(--color-muted)] uppercase mt-1">
+                <div className="font-mono text-[10px] font-bold text-[var(--text-muted)] uppercase mt-2 tracking-widest">
                   {stat.label}
                 </div>
               </div>
@@ -45,43 +45,43 @@ export default function AboutSection() {
         </div>
 
         <div
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4 reveal"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[var(--border-line)] brutalist-border reveal"
           style={{ transitionDelay: "100ms" }}
         >
           {[
             {
               icon: Code2,
-              title: "Full-Stack Engineering",
-              desc: "React, Next.js, Node, REST & GraphQL APIs",
+              title: "Full-Stack",
+              desc: "React, Next.js, Node, APIs",
             },
             {
               icon: BrainCircuit,
-              title: "Machine Learning",
-              desc: "PyTorch, Scikit, Model Optimization",
+              title: "ML",
+              desc: "PyTorch, Scikit, Opt",
             },
             {
               icon: LineChart,
-              title: "Quantitative Finance",
-              desc: "Backtesting, Options Greeks, Risk Models",
+              title: "Quant",
+              desc: "Backtesting, Risk Models",
             },
             {
               icon: Database,
-              title: "Data Engineering",
-              desc: "PostgreSQL, Redis, Scalable Pipelines",
+              title: "Data Eng",
+              desc: "PostgreSQL, Pipelines",
             },
           ].map((Interest, i) => (
             <div
               key={i}
-              className="p-6 bg-white/90 backdrop-blur-md border border-[var(--color-border)] rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+              className="p-6 bg-[var(--background)] hover:bg-[var(--foreground)] group transition-colors flex flex-col justify-between"
             >
-              <div className="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center mb-4 border border-amber-500/20">
-                <Interest.icon className="w-6 h-6 text-[var(--color-amber)]" />
+              <div className="w-10 h-10 border border-[var(--border-line)] group-hover:border-[var(--background)] flex items-center justify-center mb-6">
+                <Interest.icon className="w-5 h-5 text-[var(--foreground)] group-hover:text-[var(--background)]" />
               </div>
               <div>
-                <h4 className="font-bold text-[var(--color-navy)] text-base mb-1">
+                <h4 className="font-mono font-bold text-[var(--foreground)] group-hover:text-[var(--background)] text-sm uppercase mb-2 tracking-wide">
                   {Interest.title}
                 </h4>
-                <p className="text-xs text-[var(--color-muted)] leading-normal">
+                <p className="font-mono text-xs text-[var(--text-muted)] group-hover:text-[var(--background)] opacity-70 leading-normal">
                   {Interest.desc}
                 </p>
               </div>

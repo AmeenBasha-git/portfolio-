@@ -54,6 +54,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${fraunces.variable} ${jetbrainsMono.variable} antialiased`}
       >
+        <div className="noise"></div>
         {children}
       </body>
     </html>

@@ -5,64 +5,55 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="min-h-[75vh] flex flex-col md:flex-row items-center justify-between gap-12 relative"
+      className="min-h-[85vh] flex flex-col justify-center relative pt-20"
     >
-      {/* Floating Card Box for Hero Intro */}
-      <div className="flex-1 space-y-6 reveal bg-white/90 backdrop-blur-md border border-[var(--color-border)] p-8 md:p-12 rounded-3xl shadow-xl shadow-slate-900/5 relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[var(--color-navy)] via-[var(--color-amber)] to-[var(--color-navy)]"></div>
+      <div className="flex flex-col items-start gap-8 z-10 w-full relative">
+        <div className="w-full max-w-5xl reveal">
+          <p className="font-mono text-xs md:text-sm font-bold tracking-[0.2em] text-[var(--foreground)] uppercase mb-6 opacity-70">
+            Software & Quantitative Development
+          </p>
+          <h1 className="text-[14vw] md:text-[11vw] leading-[0.85] font-fraunces text-[var(--foreground)] font-extrabold uppercase tracking-tighter break-words mb-10">
+            Ameen
+            <br />
+            Basha
+          </h1>
+        </div>
 
-        <p className="font-mono text-xs md:text-sm font-semibold tracking-wider text-[var(--color-amber)] uppercase bg-amber-500/10 inline-block px-3 py-1 rounded-full border border-amber-500/20">
-          Software & Quantitative Development
-        </p>
-        <h1 className="text-5xl md:text-7xl font-fraunces text-[var(--color-navy)] leading-tight font-extrabold">
-          Ameen Basha
-        </h1>
-        <p className="text-base md:text-lg text-[var(--color-body)] leading-relaxed font-normal">
-          Building high-performance full-stack systems, resilient ML pipelines,
-          and algorithmic trading models. Bridging the gap between software
-          engineering and quantitative finance.
-        </p>
-        <div className="pt-2 flex flex-wrap gap-4">
-          <a
-            href="#projects"
-            className="px-6 py-3.5 bg-[var(--color-navy)] text-white hover:bg-slate-800 transition-all font-semibold text-sm rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5"
-          >
-            View Work
-          </a>
-          <a
-            href="#contact"
-            className="px-6 py-3.5 bg-slate-100 border border-[var(--color-border)] text-[var(--color-navy)] hover:bg-slate-200 transition-all font-semibold text-sm rounded-xl shadow-sm hover:shadow"
-          >
-            Get in Touch
-          </a>
+        <div className="w-full max-w-2xl flex flex-col gap-8 reveal" style={{ transitionDelay: "100ms" }}>
+          <p className="text-base md:text-xl text-[var(--text-body)] leading-relaxed font-normal font-mono">
+            Building high-performance full-stack systems, resilient ML pipelines,
+            and algorithmic trading models. Bridging the gap between software
+            engineering and quantitative finance.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mt-4">
+            <a
+              href="#projects"
+              className="px-8 py-4 bg-[var(--foreground)] text-[var(--background)] brutalist-border hover:bg-[var(--background)] hover:text-[var(--foreground)] transition-colors font-mono font-bold text-sm uppercase tracking-widest text-center"
+            >
+              View Work
+            </a>
+            <a
+              href="#contact"
+              className="px-8 py-4 bg-[var(--background)] text-[var(--foreground)] brutalist-border hover:bg-[var(--foreground)] hover:text-[var(--background)] transition-colors font-mono font-bold text-sm uppercase tracking-widest text-center"
+            >
+              Contact
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* Avatar Floating Box */}
-      <div
-        className="relative reveal flex-shrink-0"
-        style={{ transitionDelay: "200ms" }}
-      >
-        <div className="w-80 h-80 md:w-96 md:h-96 bg-white border border-[var(--color-border)] p-4 rounded-3xl shadow-xl relative group">
-          <div className="w-full h-full bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center border border-slate-200 relative">
-            <Image
-              src="/profile.jpg"
-              alt="Ameen Basha"
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 20rem, 24rem"
-              priority
-            />
-          </div>
-          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white border border-[var(--color-border)] px-4 py-2 rounded-full flex items-center gap-3 shadow-lg whitespace-nowrap">
-            <div className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--color-amber)] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-[var(--color-amber)]"></span>
-            </div>
-            <span className="font-mono text-xs font-bold uppercase tracking-wide text-[var(--color-navy)]">
-              Open to work
-            </span>
-          </div>
+      {/* Floating Image / Brutalist Accent */}
+      <div className="absolute right-0 top-1/4 -z-10 opacity-30 md:opacity-50 mix-blend-luminosity grayscale hover:grayscale-0 transition-all duration-700 reveal" style={{ transitionDelay: "200ms" }}>
+        <div className="w-64 h-80 md:w-[24rem] md:h-[32rem] brutalist-border relative overflow-hidden">
+          <Image
+            src="/profile.jpg"
+            alt="Ameen Basha"
+            fill
+            className="object-cover scale-110 hover:scale-100 transition-transform duration-1000"
+            sizes="(max-width: 768px) 16rem, 24rem"
+            priority
+          />
         </div>
       </div>
     </section>

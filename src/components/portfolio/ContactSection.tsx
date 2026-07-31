@@ -10,46 +10,41 @@ export default function ContactSection() {
   return (
     <section id="contact" className="space-y-12 pb-24">
       <div className="reveal">
-        <h2 className="font-mono text-xs font-bold tracking-widest text-[var(--color-amber)] uppercase mb-2">
+        <h2 className="font-mono text-xs font-bold tracking-[0.2em] text-[var(--text-muted)] uppercase mb-2">
           06 / Contact
         </h2>
-        <h3 className="font-fraunces text-3xl font-bold text-[var(--color-navy)]">
+        <h3 className="font-fraunces text-4xl font-extrabold text-[var(--foreground)] uppercase tracking-tighter">
           Get In Touch
         </h3>
-        <div className="w-full h-px bg-[var(--color-border)] mt-4"></div>
+        <div className="w-full h-px bg-[var(--border-line)] mt-6"></div>
       </div>
 
-      <div className="bg-[var(--color-navy)] text-white p-10 md:p-16 rounded-3xl shadow-2xl flex flex-col md:flex-row items-center justify-between gap-12 reveal relative overflow-hidden">
-        {/* Decorative abstract shape */}
-        <div className="absolute -right-20 -top-20 w-64 h-64 border border-amber-400/20 rounded-full"></div>
-        <div className="absolute -right-10 -top-10 w-48 h-48 border border-amber-400/20 rounded-full"></div>
-
+      <div className="bg-[var(--foreground)] text-[var(--background)] p-10 md:p-16 brutalist-border flex flex-col md:flex-row items-center justify-between gap-12 reveal relative overflow-hidden group">
         <div className="max-w-md relative z-10">
-          <h3 className="font-fraunces text-4xl font-bold mb-4">
-            Let&apos;s build something exceptional.
+          <h3 className="font-mono text-4xl md:text-5xl font-extrabold mb-6 uppercase tracking-tighter">
+            Let's Build.
           </h3>
-          <p className="text-slate-300 text-sm leading-relaxed mb-8">
+          <p className="text-[var(--background)] opacity-80 text-sm leading-relaxed mb-10 font-mono tracking-wide">
             Currently seeking opportunities in quantitative development, software
-            engineering, and ML infrastructure. My inbox is always open for
-            exciting discussions.
+            engineering, and ML infrastructure. My inbox is always open.
           </p>
 
           <div className="flex gap-4">
             <a
               href="#"
-              className="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center hover:bg-[var(--color-amber)] hover:text-white hover:border-[var(--color-amber)] transition-all"
+              className="w-12 h-12 bg-transparent border-2 border-[var(--background)] flex items-center justify-center hover:bg-[var(--background)] hover:text-[var(--foreground)] transition-colors"
             >
               <GithubIcon className="w-5 h-5" />
             </a>
             <a
               href="#"
-              className="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center hover:bg-[var(--color-amber)] hover:text-white hover:border-[var(--color-amber)] transition-all"
+              className="w-12 h-12 bg-transparent border-2 border-[var(--background)] flex items-center justify-center hover:bg-[var(--background)] hover:text-[var(--foreground)] transition-colors"
             >
               <LinkedinIcon className="w-5 h-5" />
             </a>
             <a
               href="mailto:contact@ameen.basha"
-              className="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center hover:bg-[var(--color-amber)] hover:text-white hover:border-[var(--color-amber)] transition-all"
+              className="w-12 h-12 bg-transparent border-2 border-[var(--background)] flex items-center justify-center hover:bg-[var(--background)] hover:text-[var(--foreground)] transition-colors"
             >
               <Mail className="w-5 h-5" />
             </a>
@@ -57,13 +52,13 @@ export default function ContactSection() {
         </div>
 
         <div className="relative z-10 w-full md:w-auto">
-          <div className="bg-white/10 backdrop-blur-md p-1.5 rounded-2xl border border-white/20 flex items-center shadow-lg">
-            <div className="px-5 py-3 font-mono text-sm text-white font-semibold">
+          <div className="bg-[var(--background)] p-2 border-2 border-[var(--background)] flex items-center shadow-lg group-hover:-translate-y-1 transition-transform duration-500">
+            <div className="px-6 py-4 font-mono text-sm text-[var(--foreground)] font-bold tracking-widest">
               contact@ameen.basha
             </div>
             <button
               onClick={handleCopyEmail}
-              className="bg-[var(--color-amber)] text-white px-5 py-3 font-bold text-sm rounded-xl hover:bg-amber-600 transition-colors flex items-center gap-2 shadow"
+              className="bg-[var(--foreground)] text-[var(--background)] border-2 border-[var(--foreground)] px-6 py-4 font-bold text-sm hover:bg-[var(--background)] hover:text-[var(--foreground)] transition-colors flex items-center gap-3 uppercase font-mono tracking-widest"
             >
               <Copy className="w-4 h-4" /> Copy
             </button>

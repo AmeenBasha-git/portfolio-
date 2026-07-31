@@ -5,16 +5,16 @@ export default function TechStackSection() {
   return (
     <section id="tech" className="space-y-12 relative">
       <div className="reveal">
-        <h2 className="font-mono text-xs font-bold tracking-widest text-[var(--color-amber)] uppercase mb-2">
+        <h2 className="font-mono text-xs font-bold tracking-[0.2em] text-[var(--text-muted)] uppercase mb-2">
           04 / Tech Stack
         </h2>
-        <h3 className="font-fraunces text-3xl font-bold text-[var(--color-navy)]">
+        <h3 className="font-fraunces text-4xl font-extrabold text-[var(--foreground)] uppercase tracking-tighter">
           Technologies & Tools
         </h3>
-        <div className="w-full h-px bg-[var(--color-border)] mt-4"></div>
+        <div className="w-full h-px bg-[var(--border-line)] mt-6"></div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-px bg-[var(--border-line)] border border-[var(--border-line)] brutalist-border">
         {[
           {
             cat: "Languages",
@@ -45,14 +45,14 @@ export default function TechStackSection() {
           category.items.map((item, iIdx) => (
             <div
               key={`${cIdx}-${iIdx}`}
-              className="bg-white/90 backdrop-blur-md border border-[var(--color-border)] p-4 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 reveal"
+              className="bg-[var(--surface-secondary)] p-6 flex flex-col justify-center items-center text-center group hover:bg-[var(--foreground)] transition-colors duration-300 reveal"
               style={{ transitionDelay: `${(cIdx * 2 + iIdx) * 30}ms` }}
             >
-              <category.icon className="w-5 h-5 text-[var(--color-amber)] mb-2" />
-              <div className="font-mono text-xs font-bold text-[var(--color-navy)]">
+              <category.icon className="w-6 h-6 text-[var(--foreground)] group-hover:text-[var(--background)] mb-4" />
+              <div className="font-mono text-xs font-bold text-[var(--foreground)] group-hover:text-[var(--background)] uppercase tracking-widest">
                 {item}
               </div>
-              <div className="text-[10px] font-semibold text-[var(--color-muted)] uppercase mt-1">
+              <div className="text-[10px] font-bold text-[var(--text-muted)] group-hover:text-[var(--background)] group-hover:opacity-70 uppercase mt-2 tracking-widest">
                 {category.cat}
               </div>
             </div>
