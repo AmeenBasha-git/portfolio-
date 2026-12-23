@@ -12,10 +12,12 @@ import TechStackSection from "./portfolio/TechStackSection";
 import EducationSection from "./portfolio/EducationSection";
 import ContactSection from "./portfolio/ContactSection";
 
-export type PortfolioTheme = "light" | "dark" | "warm";
+export type PortfolioTheme = "light" | "dark" | "auto";
 
 export default function Portfolio() {
-  const [theme, setTheme] = useState<PortfolioTheme>("light");
+  const [theme, setTheme] = useState<PortfolioTheme>("auto");
+  const [sectionDark, setSectionDark] = useState(true);
+  const dark = theme === "dark" || (theme === "auto" && sectionDark);
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const audio = useRef<AudioContext | null>(null);
@@ -31,6 +33,23 @@ export default function Portfolio() {
     }, { threshold: 0.08 });
     document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const updateTheme = () => {
+      const projects = document.getElementById("projects");
+      const contact = document.getElementById("contact");
+      const boundary = window.innerHeight * 0.42;
+      setSectionDark(!projects || projects.getBoundingClientRect().top > boundary ||
+        Boolean(contact && contact.getBoundingClientRect().top < boundary));
+    };
+    updateTheme();
+    window.addEventListener("scroll", updateTheme, { passive: true });
+    window.addEventListener("resize", updateTheme);
+    return () => {
+      window.removeEventListener("scroll", updateTheme);
+      window.removeEventListener("resize", updateTheme);
+    };
   }, []);
 
   useEffect(() => () => { void audio.current?.close(); }, []);
@@ -57,11 +76,11 @@ export default function Portfolio() {
   }
 
   return (
-    <div className="portfolio-shell" data-theme={theme} data-motion={motionEnabled ? "on" : "off"}
+    <div className="portfolio-shell" data-theme={dark ? "dark" : "light"} data-motion={motionEnabled ? "on" : "off"}
       onClickCapture={event => {
         if (soundEnabled && (event.target as Element).closest("a,button") && !(event.target as Element).closest("[data-sound-toggle]")) void playSound();
       }}>
-      <AnimatedBackground />
+      <AnimatedBackground motionEnabled={motionEnabled} dark={dark} />
       <Navigation theme={theme} onThemeChange={setTheme} motionEnabled={motionEnabled}
         onMotionChange={() => setMotionEnabled(value => !value)}
         soundEnabled={soundEnabled} onSoundChange={() => {

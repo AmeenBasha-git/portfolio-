@@ -18,7 +18,7 @@ interface NavigationProps {
 
 export default function Navigation({ theme, onThemeChange, motionEnabled, onMotionChange, soundEnabled, onSoundChange }: NavigationProps) {
   const [open, setOpen] = useState(false);
-  const nextTheme = theme === "light" ? "dark" : theme === "dark" ? "warm" : "light";
+  const nextTheme = theme === "auto" ? "light" : theme === "light" ? "dark" : "auto";
   return (
     <nav aria-label="Main navigation" className="portfolio-nav">
       <a href="#hero" className="nav-brand" onClick={() => setOpen(false)}>AB<span>.</span></a>

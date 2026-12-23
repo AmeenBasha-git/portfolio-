@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f5f5;
+  --background: #ffffff;
   --foreground: #141414;
   --accent-navy: #252525;
   --accent-amber: #141414;
@@ -39,7 +39,7 @@ button { cursor: pointer; }
   transition: background-color .5s, color .5s;
 }
 .portfolio-shell[data-theme="dark"] {
-  --background: #101010;
+  --background: #000000;
   --foreground: #f5f5f5;
   --accent-navy: #dedede;
   --accent-amber: #f5f5f5;
@@ -50,23 +50,13 @@ button { cursor: pointer; }
   --border-line: #393939;
   color-scheme: dark;
 }
-.portfolio-shell[data-theme="warm"] {
-  --background: #fbf2e9;
-  --foreground: #332823;
-  --accent-navy: #493428;
-  --accent-amber: #905012;
-  --surface-card: #fffaf5;
-  --surface-secondary: #f2e0c9;
-  --text-body: #54463f;
-  --text-muted: #695b53;
-  --border-line: #dbcec2;
-}
+
 .portfolio-shell ::selection { color: var(--background); background: var(--foreground); }
 .portfolio-background {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 75% 18%, var(--surface-secondary), transparent 58%);
+  background: radial-gradient(ellipse at 55% 115%, #e8e8e8, transparent 72%); transition: background .6s;
 }
 .noise { display: none; }
 .portfolio-nav {
@@ -180,3 +170,31 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent-amber); outline-offset: 4px; }
 
 nextjs-portal { display: none !important; }
+
+/* Procedural orbital flow, with scroll-linked perspective and velocity. */
+.portfolio-shell[data-theme="dark"] .portfolio-background {
+  background: radial-gradient(ellipse at 50% 120%, #303842 0%, #101316 48%, #000 85%);
+}
+.orbital-field { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orbital-vignette { position: absolute; inset: 0; background: linear-gradient(to bottom, #0002, transparent 40%, #0002); opacity: 0; }
+[data-theme="dark"] .orbital-vignette { opacity: 1; }
+[data-theme="dark"] .hero-title { text-shadow: 0 4px 36px #000b; }
+[data-theme="dark"] .hero-description { text-shadow: 0 2px 12px #000; }
+.portfolio-shell[data-theme="light"] .portfolio-background { opacity: .7; }
+.portfolio-nav { border-radius: 12px; }
+#projects > .grid { grid-template-columns: 1fr; }
+#projects .group.reveal { overflow: hidden; }
+@media (min-width: 900px) {
+  #projects .group.reveal {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    align-content: center;
+    min-height: min(490px, 65vh);
+  }
+  #projects .aspect-video { grid-column: 1; grid-row: 1 / span 4; align-self: stretch; margin: 0; aspect-ratio: auto; min-height: 320px; }
+  #projects .group h3, #projects .group p { grid-column: 2; }
+  #projects .group > .flex:not(.aspect-video) { grid-column: 2; }
+  [data-motion="on"] #projects .group.reveal { position: sticky; top: 100px; }
+  [data-motion="on"] #projects .group.reveal:nth-child(2) { top: 124px; }
+}
