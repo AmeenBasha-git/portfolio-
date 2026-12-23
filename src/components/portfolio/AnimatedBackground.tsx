@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 type Particle = { radius: number; angle: number; speed: number; length: number; brightness: number; height: number };
 
-export default function AnimatedBackground({ motionEnabled, dark }: { motionEnabled: boolean; dark: boolean }) {
+export default function AnimatedBackground({ motionEnabled }: { motionEnabled: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -56,19 +56,19 @@ export default function AnimatedBackground({ motionEnabled, dark }: { motionEnab
       const cosTilt = Math.cos(tilt);
       const sinTilt = Math.sin(tilt);
       context.clearRect(0, 0, width, height);
-      context.fillStyle = dark ? "#ffffff" : "#191919";
+      context.fillStyle = "#ffffff";
       for (const star of stars) {
-        context.globalAlpha = star.opacity * (dark ? 0.85 : 0.25);
+        context.globalAlpha = star.opacity * 0.85;
         context.fillRect(star.x * width, star.y * height, star.size, star.size);
       }
 
-      context.strokeStyle = dark ? "#ffffff" : "#191919";
+      context.strokeStyle = "#ffffff";
       context.lineWidth = 0.55;
       // Thin broken orbital paths provide a continuous current behind the moving particles.
       for (let ring = 0; ring < 65; ring++) {
         const radius = scale * (0.10 + ring * 0.016);
         const start = elapsed * (0.035 + ring * 0.0008) + ring * 1.83 + progress * 0.6;
-        context.globalAlpha = (dark ? 0.045 + energy * 0.035 : 0.012) * (1 + (ring % 5) / 5);
+        context.globalAlpha = (0.045 + energy * 0.035) * (1 + (ring % 5) / 5);
         context.beginPath();
         context.ellipse(centerX, centerY, radius, radius * flatten, tilt, start, start + Math.PI * (0.65 + (ring % 7) * 0.12));
         context.stroke();
@@ -83,7 +83,7 @@ export default function AnimatedBackground({ motionEnabled, dark }: { motionEnab
         const y = Math.sin(angle) * radius * flatten + particle.height * scale;
         const tx = Math.cos(tail) * radius;
         const ty = Math.sin(tail) * radius * flatten + particle.height * scale;
-        context.globalAlpha = particle.brightness * depth * (dark ? 0.36 + energy * 0.32 : 0.07 + energy * 0.035);
+        context.globalAlpha = particle.brightness * depth * (0.36 + energy * 0.32);
         context.beginPath();
         context.moveTo(centerX + tx * cosTilt - ty * sinTilt, centerY + tx * sinTilt + ty * cosTilt);
         context.lineTo(centerX + x * cosTilt - y * sinTilt, centerY + x * sinTilt + y * cosTilt);
@@ -123,7 +123,7 @@ export default function AnimatedBackground({ motionEnabled, dark }: { motionEnab
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", syncVisibility);
     };
-  }, [motionEnabled, dark]);
+  }, [motionEnabled]);
 
   return (
     <div aria-hidden="true" className="portfolio-background">
