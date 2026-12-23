@@ -11,7 +11,7 @@ export default function ContactSection() {
     <section id="contact" className="space-y-12 pb-24">
       <div className="reveal">
         <h2 className="font-mono text-xs font-bold tracking-[0.2em] text-[var(--text-muted)] uppercase mb-2">
-          06 / Contact
+          Contact
         </h2>
         <h3 className="font-fraunces text-4xl font-extrabold text-[var(--foreground)] uppercase tracking-tighter">
           Get In Touch

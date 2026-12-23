@@ -8,7 +8,7 @@ export default function ProjectsSection() {
     <section id="projects" className="space-y-12">
       <div className="reveal">
         <h2 className="font-mono text-xs font-bold tracking-[0.2em] text-[var(--text-muted)] uppercase mb-2">
-          02 / Projects
+          Projects
         </h2>
         <h3 className="font-fraunces text-4xl font-extrabold text-[var(--foreground)] uppercase tracking-tighter">
           Featured Work
@@ -72,9 +72,9 @@ export default function ProjectsSection() {
           <div className="aspect-video bg-[var(--background)] border border-[var(--border-line)] group-hover:border-[var(--foreground)] transition-colors mb-6 relative overflow-hidden flex items-center justify-center">
             <Image
               src="/algo-bot.png"
-              alt="Algo Trading Dashboard"
+              alt="Algo Trading Dashboard" sizes="(max-width: 767px) 90vw, 45vw"
               fill
-              className="object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 mix-blend-luminosity grayscale group-hover:grayscale-0 group-hover:mix-blend-normal"
+              className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
             />
           </div>
           <h3 className="font-mono text-2xl font-bold text-[var(--foreground)] mb-4 tracking-tighter uppercase transition-colors">

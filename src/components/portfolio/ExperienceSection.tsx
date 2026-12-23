@@ -6,7 +6,7 @@ export default function ExperienceSection() {
     <section id="experience" className="space-y-12">
       <div className="reveal">
         <h2 className="font-mono text-xs font-bold tracking-[0.2em] text-[var(--text-muted)] uppercase mb-2">
-          03 / Experience
+          Experience
         </h2>
         <h3 className="font-fraunces text-4xl font-extrabold text-[var(--foreground)] uppercase tracking-tighter">
           Work History
@@ -22,7 +22,7 @@ export default function ExperienceSection() {
 
           <div className="bg-[var(--surface-secondary)] brutalist-border p-8 hover:border-[var(--foreground)] group transition-colors duration-500">
             <span className="font-mono text-xs font-bold text-[var(--foreground)] border border-[var(--border-line)] group-hover:border-[var(--foreground)] px-3 py-1 inline-block mb-4 uppercase tracking-widest transition-colors">
-              May 2023 — Aug 2023
+              May 2023 â€” Aug 2023
             </span>
             <h3 className="font-mono text-2xl font-bold text-[var(--foreground)] mb-1 uppercase tracking-tighter transition-colors">
               ML Intern

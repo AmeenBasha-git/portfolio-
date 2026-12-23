@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import AnimatedBackground from "./portfolio/AnimatedBackground";
 import Navigation from "./portfolio/Navigation";
+import ScrollProgress from "./portfolio/ScrollProgress";
 import HeroSection from "./portfolio/HeroSection";
 import AboutSection from "./portfolio/AboutSection";
 import ExperienceSection from "./portfolio/ExperienceSection";
@@ -11,38 +12,68 @@ import TechStackSection from "./portfolio/TechStackSection";
 import EducationSection from "./portfolio/EducationSection";
 import ContactSection from "./portfolio/ContactSection";
 
+export type PortfolioTheme = "light" | "dark" | "warm";
+
 export default function Portfolio() {
-  const observerRef = useRef<IntersectionObserver | null>(null);
+  const [theme, setTheme] = useState<PortfolioTheme>("light");
+  const [motionEnabled, setMotionEnabled] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const audio = useRef<AudioContext | null>(null);
 
   useEffect(() => {
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-
-    const elements = document.querySelectorAll(".reveal");
-    elements.forEach((el) => observerRef.current?.observe(el));
-
-    return () => observerRef.current?.disconnect();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+    return () => observer.disconnect();
   }, []);
 
-  return (
-    <div className="relative min-h-screen overflow-hidden selection:bg-[var(--color-amber)] selection:text-white">
-      <AnimatedBackground />
-      <Navigation />
+  useEffect(() => () => { void audio.current?.close(); }, []);
 
-      {/* Main Content */}
-      <main className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 pt-32 pb-24 space-y-32">
-        <HeroSection />
+  async function playSound() {
+    try {
+      const context = audio.current ??= new AudioContext();
+      if (context.state === "suspended") await context.resume();
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const now = context.currentTime;
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(720, now);
+      oscillator.frequency.exponentialRampToValueAtTime(410, now + 0.09);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.009);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+      oscillator.connect(gain).connect(context.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.14);
+    } catch {
+      // Sound is optional when audio playback is unavailable.
+    }
+  }
+
+  return (
+    <div className="portfolio-shell" data-theme={theme} data-motion={motionEnabled ? "on" : "off"}
+      onClickCapture={event => {
+        if (soundEnabled && (event.target as Element).closest("a,button") && !(event.target as Element).closest("[data-sound-toggle]")) void playSound();
+      }}>
+      <AnimatedBackground />
+      <Navigation theme={theme} onThemeChange={setTheme} motionEnabled={motionEnabled}
+        onMotionChange={() => setMotionEnabled(value => !value)}
+        soundEnabled={soundEnabled} onSoundChange={() => {
+          if (!soundEnabled) void playSound();
+          setSoundEnabled(value => !value);
+        }} />
+      <ScrollProgress />
+      <main className="portfolio-main">
+        <HeroSection motionEnabled={motionEnabled} onMotionChange={() => setMotionEnabled(value => !value)} />
+        <ProjectsSection />
         <AboutSection />
         <ExperienceSection />
-        <ProjectsSection />
         <TechStackSection />
         <EducationSection />
         <ContactSection />

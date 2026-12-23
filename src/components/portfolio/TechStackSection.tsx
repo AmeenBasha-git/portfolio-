@@ -6,7 +6,7 @@ export default function TechStackSection() {
     <section id="tech" className="space-y-12 relative">
       <div className="reveal">
         <h2 className="font-mono text-xs font-bold tracking-[0.2em] text-[var(--text-muted)] uppercase mb-2">
-          04 / Tech Stack
+          Tech Stack
         </h2>
         <h3 className="font-fraunces text-4xl font-extrabold text-[var(--foreground)] uppercase tracking-tighter">
           Technologies & Tools

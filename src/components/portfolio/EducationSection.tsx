@@ -6,7 +6,7 @@ export default function EducationSection() {
     <section id="education" className="space-y-12">
       <div className="reveal">
         <h2 className="font-mono text-xs font-bold tracking-[0.2em] text-[var(--text-muted)] uppercase mb-2">
-          05 / Education
+          Education
         </h2>
         <h3 className="font-fraunces text-4xl font-extrabold text-[var(--foreground)] uppercase tracking-tighter">
           Academic Foundation
